@@ -1,0 +1,44 @@
+# === Core API & Database ===
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic[email]>=2.9.0
+pydantic-settings>=2.6.0
+sqlalchemy>=2.0.35
+python-multipart>=0.0.12
+
+# Optional PostgreSQL driver (for production PostgreSQL deployments)
+# psycopg[binary]>=3.2.0
+
+# === Auth & Security ===
+bcrypt>=4.2.0
+pyjwt>=2.9.0
+cryptography>=43.0.0
+
+# === Audio Processing & Quality Diagnostics ===
+numpy>=1.26.0
+scipy>=1.13.0
+soundfile>=0.12.1
+num2words>=0.5.14
+
+# === Self-Hosted AI Inference (SILMA-TTS v1 / F5-TTS DiT + Vocos + Faster-Whisper) ===
+# Install PyTorch matching your hardware (CPU or CUDA) from https://pytorch.org/get-started/locally/
+# torch>=2.5.0
+# torchaudio>=2.5.0
+einops>=0.8.0
+safetensors>=0.4.5
+torchdiffeq>=0.2.4
+x-transformers>=1.31.14
+vocos>=0.1.0
+librosa>=0.10.2,<1.1.0
+huggingface-hub>=0.25.0
+pyyaml>=6.0.2
+faster-whisper>=1.1.0
+
+# Note: Install silma-tts with --no-deps on Windows to avoid pynini/nemo_text_processing (Linux-only):
+#   pip install --no-deps silma-tts==1.0.5
+
+# === Optional Pluggable Engines (uncomment as needed) ===
+# coqui-tts>=0.25.0           # XTTS-v2 (CPML license - non-commercial unless licensed)
+# piper-tts>=1.2.0            # Fast local ONNX TTS (GPL-3.0-or-later engine)
+# celery[redis]>=5.4.0        # Distributed task queue for multi-worker deployments
+# redis>=5.1.0
